@@ -55,6 +55,9 @@
   home.shellAliases = {
     k = "kubectl";
     rebuild = "sudo darwin-rebuild switch --flake ~/.config/nix-darwin";
+    # macOS ships no `timeout`; coreutils-prefixed provides it as `gtimeout`
+    # (see modules/apps.nix).
+    timeout = "gtimeout";
     urldecode = "python3 -c 'import sys, urllib.parse as ul; print(ul.unquote_plus(sys.stdin.read()))'";
     urlencode = "python3 -c 'import sys, urllib.parse as ul; print(ul.quote_plus(sys.stdin.read()))'";
   };
