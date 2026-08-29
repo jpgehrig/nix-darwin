@@ -27,6 +27,7 @@
     # behind — HM generates their config and shell integration, and trading
     # declarative config for a minor version bump is a bad deal.
     brews = [
+      "actionlint"
       "arduino-cli"
       "awscli" # 2.36 vs nixpkgs 2.31
       "gh" # 2.97 vs nixpkgs 2.83
@@ -35,12 +36,15 @@
       "mas"
       "node" # 26 vs nixpkgs 24
       "opentofu" # 1.12 vs nixpkgs 1.10; replaces the broken tfenv setup
+      "pandoc"
       "pdm" # 2.28 vs nixpkgs 2.26
       "pnpm" # 11 vs nixpkgs 10
+      "poppler"
       "rust"
       "tf-summarize"
       "typst"
       "uv" # 0.12 vs nixpkgs 0.9; python packaging / `uv run --script`
+      "yt-dlp"
     ];
 
     casks = [
@@ -55,21 +59,26 @@
       # Set it as your terminal font after the first rebuild.
       "font-jetbrains-mono-nerd-font"
       "fujitsu-scansnap-home"
-      "github"
       "gcloud-cli"
+      "github"
       "google-drive"
-      "onlyoffice"
+      # greedy: self-updating cask, so Homebrew cannot compare versions.
+      {
+        name = "libreoffice";
+        greedy = true;
+      }
       # greedy: also upgrade this self-updating cask on rebuild (`brew upgrade --greedy`).
       {
         name = "microsoft-teams";
         greedy = true;
       }
       "notion"
+      "onlyoffice"
       "plaud"
       "prosys-opc-ua-browser"
       "raycast"
-      "slack"
       "sketchup"
+      "slack"
       "vlc"
       "warp"
       "xmind"
