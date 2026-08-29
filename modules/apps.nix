@@ -2,6 +2,9 @@
   # System-wide packages (reproducible, rollback-able).
   # Prefer Home Manager for user packages; keep this list minimal.
   environment.systemPackages = with pkgs; [
+    # GNU coreutils, `g`-prefixed (gtimeout, gls, ...) so the macOS BSD
+    # versions stay in place. Mainly here for `gtimeout`.
+    coreutils-prefixed
     git
   ];
 
