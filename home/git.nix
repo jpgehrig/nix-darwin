@@ -61,7 +61,7 @@ in {
     settings = {
       user = {
         name = username;
-        email = useremail;
+        email = useremailWork;
         # SSH public key from the 1Password item "GitHub JP's MBP".
         # The private half never leaves the vault; signing goes through the
         # 1Password SSH agent and prompts for Touch ID.
