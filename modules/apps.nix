@@ -61,6 +61,7 @@
       "font-jetbrains-mono-nerd-font"
       "scansnap-home"
       "gcloud-cli"
+      "ghostty"
       "github"
       "google-drive"
       {
