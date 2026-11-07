@@ -7,6 +7,15 @@
     # superseded by atuin (Ctrl-R) in core.nix
     historySubstringSearch.enable = false;
 
+    # Run compinit exactly once, here. nix-darwin's /etc/zshrc call is disabled
+    # in modules/system.nix; a second call with a different fpath invalidates
+    # the dump and rebuilds it on every shell (~0.5 s). -C trusts the existing
+    # dump; delete ~/.zcompdump after adding new completion directories.
+    completionInit = ''
+      fpath=($HOME/.docker/completions $fpath)
+      autoload -U compinit && compinit -C
+    '';
+
     history = {
       size = 50000;
       save = 50000;
@@ -27,7 +36,7 @@
         unset __nix_path
       fi
 
-      export PATH="$PATH:$HOME/bin:$HOME/.local/bin:$HOME/go/bin"
+      export PATH="$PATH:$HOME/bin:$HOME/.local/bin:$HOME/go/bin:$HOME/.docker/bin"
 
       # Point at the 1Password SSH agent (see home/git.nix). `ssh` itself gets
       # this from IdentityAgent in ~/.ssh/config, but git's SSH commit signing

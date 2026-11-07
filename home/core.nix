@@ -92,14 +92,12 @@
 
     # SQLite-backed shell history with fuzzy search, synced across sessions.
     # Replaces zsh's historySubstringSearch (disabled in shell.nix).
+    # Up arrow stays on plain zsh history; Ctrl-R opens atuin.
     atuin = {
       enable = true;
       enableZshIntegration = true;
-      settings = {
-        # keep the up-arrow bound to plain history; Ctrl-R opens atuin
-        filter_mode_shell_up_key_binding = "session";
-        style = "compact";
-      };
+      flags = ["--disable-up-arrow"];
+      settings.style = "compact";
     };
   };
 }

@@ -4,6 +4,7 @@
     ./shell.nix
     ./git.nix
     ./starship.nix
+    ./ghostty.nix
     ./zen.nix
   ];
 

@@ -263,6 +263,10 @@
   # Create /etc/zshrc that loads the nix-darwin environment.
   # this is required if you want to use darwin's default shell - zsh
   programs.zsh.enable = true;
+  # Home Manager runs compinit (home/shell.nix); running it here as well makes
+  # every shell rebuild the completion dump.
+  programs.zsh.enableCompletion = false;
+  programs.zsh.enableBashCompletion = false;
   environment.shells = [
     pkgs.zsh
   ];
