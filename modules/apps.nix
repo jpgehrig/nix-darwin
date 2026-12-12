@@ -64,6 +64,7 @@
       "ghostty"
       "github"
       "google-drive"
+      "herdr-app"
       {
         name = "libreoffice";
         greedy = true;
